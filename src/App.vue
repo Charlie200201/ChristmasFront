@@ -5,6 +5,7 @@ import { JingleBellsAudio } from './audio/jingleBells.js'
 import vocalTrackUrl from "../Jingle Bells (Album Version) - Children's Christmas Favorites.mp3"
 
 const speed = ref(38)
+const controlsMinimized = ref(false)
 const cardSpin = ref(true)
 const cardSpinSpeed = ref(36)
 const musicOn = ref(false)
@@ -315,8 +316,25 @@ onBeforeUnmount(() => {
       <span>MERRY &amp; BRIGHT</span>
     </div>
 
-    <section class="control-dock" aria-label="圣诞树控制">
-      <div class="speed-control">
+    <section
+      class="control-dock"
+      :class="{ 'is-minimized': controlsMinimized }"
+      aria-label="圣诞树控制"
+    >
+      <template v-if="!controlsMinimized">
+        <button
+          class="dock-minimize"
+          type="button"
+          title="最小化控制面板"
+          aria-label="最小化控制面板"
+          @click="controlsMinimized = true"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="speed-control">
         <div class="control-heading">
           <span class="control-label">
             <span class="control-icon" aria-hidden="true">
@@ -384,9 +402,32 @@ onBeforeUnmount(() => {
           <span>飞快</span>
         </div>
       </div>
+      </template>
+
+      <button
+        v-else
+        class="dock-restore"
+        type="button"
+        aria-label="展开圣诞树控制面板"
+        @click="controlsMinimized = false"
+      >
+        <span class="dock-restore-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="9" cy="7" r="2" fill="currentColor" />
+            <circle cx="15" cy="12" r="2" fill="currentColor" />
+            <circle cx="8" cy="17" r="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="dock-restore-label">圣诞树控制</span>
+        <span class="dock-restore-state">{{ speed }}% · {{ cardSpinSpeed }}%</span>
+        <svg class="dock-restore-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 14l5-5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
     </section>
 
-    <p class="hint">拖动滑块 · 让祝福旋转起来</p>
+    <p v-if="!controlsMinimized" class="hint">拖动滑块 · 让祝福旋转起来</p>
 
     <div class="hover-word-layer" aria-hidden="true">
       <span

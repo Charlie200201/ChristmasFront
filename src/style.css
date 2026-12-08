@@ -508,6 +508,90 @@ a:focus-visible {
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
+.dock-minimize {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(232, 215, 169, 0.2);
+  border-radius: 50%;
+  color: rgba(229, 238, 228, 0.52);
+  background: rgba(5, 21, 23, 0.92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  place-items: center;
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.dock-minimize:hover {
+  color: var(--gold);
+  border-color: rgba(242, 205, 124, 0.42);
+  transform: translateY(-1px);
+}
+
+.dock-minimize svg {
+  width: 11px;
+  height: 11px;
+}
+
+.control-dock.is-minimized {
+  width: auto;
+  padding: 10px 15px;
+  border-radius: 999px;
+}
+
+.dock-restore {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  color: rgba(242, 247, 240, 0.82);
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dock-restore:hover {
+  color: var(--gold);
+}
+
+.dock-restore-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  color: var(--gold-soft);
+  place-items: center;
+}
+
+.dock-restore-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dock-restore-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.dock-restore-state {
+  color: rgba(242, 205, 124, 0.62);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+.dock-restore-chevron {
+  width: 13px;
+  height: 13px;
+  color: rgba(242, 205, 124, 0.6);
+}
+
 .speed-control {
   flex: 1.08;
   min-width: 0;
@@ -1024,6 +1108,13 @@ a:focus-visible {
     width: calc(100vw - 30px);
     padding: 14px 17px 12px;
     border-radius: 17px;
+  }
+
+  .control-dock.is-minimized {
+    flex-direction: row;
+    width: auto;
+    padding: 10px 15px;
+    border-radius: 999px;
   }
 
   .speed-control,
