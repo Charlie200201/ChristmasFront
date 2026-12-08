@@ -413,11 +413,16 @@ a:focus-visible {
 }
 
 .hero h1 em {
-  display: block;
+  display: inline-block;
+  max-width: none;
   padding-left: 0.12em;
+  /* Keep the gradient's paint box at least as wide as the italic glyphs. */
+  padding-right: 0.14em;
+  margin-right: -0.14em;
   color: transparent;
   font-weight: 400;
   letter-spacing: -0.045em;
+  white-space: nowrap;
   background: linear-gradient(116deg, #f9e9b9 0%, #e8c173 38%, #ad7b32 76%, #f0d693 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -972,6 +977,7 @@ a:focus-visible {
 
   .hero h1 em {
     padding-left: 0;
+    margin-inline: auto;
   }
 
   .hero-lede {
