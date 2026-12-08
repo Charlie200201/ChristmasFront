@@ -300,11 +300,7 @@ onBeforeUnmount(() => {
       </h1>
       <p class="hero-lede">
         大家 积极参加<br class="desktop-break" />
-<<<<<<< HEAD
-        大势所趋！<br class="desktop-break" />
-=======
-        大势所趋<br class="desktop-break" />
->>>>>>> 7d5895432db323c4d55e24e1ffeb8a8d6c7e6633
+        大势所趋！！！<br class="desktop-break" />
         我符合（抱拳）
       </p>
       <div class="hero-signature">
