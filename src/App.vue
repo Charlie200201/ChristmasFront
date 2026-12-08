@@ -300,8 +300,8 @@ onBeforeUnmount(() => {
         <em>Christmas</em>
       </h1>
       <p class="hero-lede">
-        大家 积极参加<br class="desktop-break" />
-        大势所趋！！！<br class="desktop-break" />
+        大家 积极参加（微笑）<br class="desktop-break" />
+        大势所趋！<br class="desktop-break" />
         我符合（抱拳）
       </p>
       <div class="hero-signature">
